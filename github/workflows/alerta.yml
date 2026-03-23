@@ -1,0 +1,24 @@
+name: Enviar Alerta a ntfy
+
+on:
+  push:
+    branches:
+      - main  # Se activa cuando subes algo a la rama main
+
+jobs:
+  notificar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Clonar el código
+        uses: actions/checkout@v4
+
+      - name: Ejecutar el script de prueba
+        run: node app.js
+
+      - name: Notificar a ntfy.sh
+        run: |
+          curl -d "✅ ¡Despliegue exitoso! El código se subió a main y el 'Hola Mundo' funcionó." \
+               -H "Title: DevOps ITLA - Alerta" \
+               -H "Priority: 4" \
+               -H "Tags: white_check_mark,rocket" \
+               ntfy.sh/devops-itla
